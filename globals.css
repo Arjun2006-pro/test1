@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: #0a0a0f; }
+body {
+  margin: 0;
+  background: #0a0a0f;
+  color: #f8f2e9;
+  font-family: var(--font-inter), sans-serif;
+}
+::selection { background: rgba(212,175,55,.35); color: #fff; }
+a, button { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 5px;
+}
+.gold-text {
+  background: linear-gradient(110deg, #f8e7a2, #d4af37 45%, #fff0bd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.section-shell { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+.photo-frame { position: relative; overflow: hidden; border: 1px solid rgba(212,175,55,.24); border-radius: 1.25rem; background: #17151a; }
+.photo-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 60px rgba(0,0,0,.18); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
